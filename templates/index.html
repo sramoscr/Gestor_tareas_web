@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor de Tareas</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      .form-container {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #e0e0e0;
+      }
+      form {
+        display: flex;
+        gap: 10px;
+      }
+      input[type="text"] {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+      }
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #4caf50;
+      }
+      button {
+        padding: 10px 20px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+      }
+      button:hover {
+        background-color: #45a049;
+      }
+      h2 {
+        color: #555;
+        margin-top: 20px;
+        margin-bottom: 15px;
+      }
+      ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      li {
+        padding: 15px;
+        margin: 8px 0;
+        background-color: #f9f9f9;
+        border-left: 4px solid #4caf50;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      li.hecho {
+        background-color: #e8f5e9;
+        text-decoration: line-through;
+        opacity: 0.7;
+        border-left-color: #81c784;
+      }
+      .tarea-texto {
+        flex: 1;
+      }
+      a {
+        color: #2196f3;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.2s;
+      }
+      a:hover {
+        background-color: #e3f2fd;
+        text-decoration: none;
+      }
+      .sin-tareas {
+        text-align: center;
+        color: #999;
+        padding: 40px;
+        font-style: italic;
+      }
+      .checkmark {
+        color: #4caf50;
+        font-weight: bold;
+        margin-left: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>✓ Gestor de Tareas</h1>
+
+      <div class="form-container">
+        <form action="/agregar" method="POST">
+          <input
+            type="text"
+            name="texto_tarea"
+            placeholder="Escribe una nueva tarea..."
+            required
+            autofocus
+          />
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+
+      <h2>Lista de Tareas</h2>
+      <ul>
+        {% if tareas %} {% for tarea in tareas %}
+        <li class="{{ 'hecho' if tarea.hecho else '' }}">
+          <span class="tarea-texto">{{ tarea.texto }}</span>
+          {% if not tarea.hecho %}
+          <a href="/completar/{{ tarea.id }}">Completar</a>
+          {% else %}
+          <span class="checkmark">✓ Completada</span>
+          {% endif %}
+        </li>
+        {% endfor %} {% else %}
+        <li class="sin-tareas">
+          No hay tareas. ¡Agrega una nueva tarea arriba!
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </body>
+</html>
